@@ -1,0 +1,759 @@
+.anuj-CV {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 68px 50px;
+  position: relative;
+  background-color: #efefff;
+}
+
+.anuj-CV .frame {
+  display: flex;
+  flex-direction: column;
+  width: 1820px;
+  align-items: flex-start;
+  gap: 40px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.anuj-CV .div {
+  display: flex;
+  flex-direction: column;
+  height: 902px;
+  align-items: flex-start;
+  gap: 24px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 20px;
+}
+
+.anuj-CV .frame-2 {
+  position: relative;
+  width: 1820px;
+  height: 568px;
+  overflow: hidden;
+}
+
+.anuj-CV .rectangle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1820px;
+  height: 371px;
+  object-fit: cover;
+}
+
+.anuj-CV .image {
+  position: absolute;
+  top: 162px;
+  left: 59px;
+  width: 439px;
+  height: 439px;
+  display: flex;
+  justify-content: flex-end;
+  background-color: #ffffff;
+  border-radius: 30000px;
+  overflow: hidden;
+  border: 11px solid;
+}
+
+.anuj-CV .img {
+  width: 395px;
+  height: 395px;
+  margin-right: 13px;
+  aspect-ratio: 0.8;
+}
+
+.anuj-CV .frame-3 {
+  display: flex;
+  flex-direction: column;
+  width: 1368px;
+  align-items: flex-start;
+
+  gap: 40px;
+  padding: 0px 70px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.anuj-CV .frame-4 {
+  display: flex;
+  flex-direction: column;
+  width: 695px;
+  align-items: flex-start;
+  gap: 20px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.anuj-CV .text-wrapper {
+  position: relative;
+  align-self: stretch;
+  margin-top: -1.00px;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #333333;
+  font-size: 92px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.anuj-CV .UI-UX-designer {
+  position: relative;
+  width: 1380px;
+  margin-right: -685.00px;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #444444;
+  font-size: 42px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.anuj-CV .frame-5 {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.anuj-CV .frame-6 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.anuj-CV .group {
+  position: relative;
+  width: 31px;
+  height: 35.27px;
+}
+
+.anuj-CV .text-wrapper-2 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1.00px;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #555555;
+  font-size: 32px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.anuj-CV .vector {
+  position: relative;
+  width: 52.04px;
+  height: 33px;
+}
+
+.anuj-CV .telephone {
+  position: relative;
+  width: 33px;
+  height: 33px;
+}
+
+.anuj-CV .frame-7 {
+  display: flex;
+  width: 281px;
+  height: 91px;
+  align-items: center;
+  gap: 14.87px;
+  padding: 14.87px;
+  position: absolute;
+  top: 411px;
+  left: 1499px;
+  background-color: #0b86ca;
+  border-radius: 14.87px;
+}
+
+.anuj-CV .linkedin {
+  position: relative;
+  width: 60.21px;
+  height: 60.21px;
+}
+
+.anuj-CV .text-wrapper-3 {
+  position: relative;
+  width: fit-content;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #ffffff;
+  font-size: 23.8px;
+  letter-spacing: 0;
+  line-height: normal;
+  text-decoration: underline;
+}
+
+.anuj-CV .frame-8 {
+  display: inline-flex;
+  height: 91px;
+  align-items: center;
+  gap: 14.87px;
+  padding: 14.87px;
+  position: absolute;
+  top: 520px;
+  left: 1499px;
+  background-color: #0b86ca;
+  border-radius: 14.87px;
+}
+
+.anuj-CV .behance {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  background-color: #ffffff;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.anuj-CV .group-2 {
+  position: relative;
+  width: 63.16%;
+  height: 40.00%;
+  top: 30.00%;
+  left: 18.33%;
+  aspect-ratio: 1.58;
+}
+
+.anuj-CV .vector-2 {
+  position: absolute;
+  width: 51.98%;
+  height: 97.94%;
+  top: 0;
+  left: 0;
+}
+
+.anuj-CV .vector-3 {
+  position: absolute;
+  width: 25.59%;
+  height: 12.06%;
+  top: 5.77%;
+  left: 64.90%;
+}
+
+.anuj-CV .vector-4 {
+  position: absolute;
+  width: 45.60%;
+  height: 75.08%;
+  top: 24.92%;
+  left: 54.40%;
+}
+
+.anuj-CV .behance-profile {
+  position: relative;
+  width: fit-content;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #ffffff;
+  font-size: 23.8px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.anuj-CV .span {
+  text-decoration: underline;
+}
+
+.anuj-CV .text-wrapper-4 {
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #ffffff;
+  font-size: 23.8px;
+  letter-spacing: 0;
+}
+
+.anuj-CV .frame-9 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 70px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  background-color: #ffffff;
+  border-radius: 20px;
+}
+
+.anuj-CV .text-wrapper-5 {
+  position: relative;
+  align-self: stretch;
+  margin-top: -1.00px;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #333333;
+  font-size: 42px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.anuj-CV .p {
+  position: relative;
+  align-self: stretch;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #555555;
+  font-size: 32px;
+  letter-spacing: 0;
+  line-height: 50px;
+}
+
+.anuj-CV .frame-10 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 50px;
+  padding: 70px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  background-color: #ffffff;
+  border-radius: 20px;
+}
+
+.anuj-CV .frame-11 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  background-color: #ffffff;
+}
+
+.anuj-CV .frame-12 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px 24px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.anuj-CV .div-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  position: relative;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  border: 1px solid;
+  border-color: #888888;
+}
+
+.anuj-CV .text-wrapper-6 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1.00px;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #444444;
+  font-size: 32px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.anuj-CV .frame-13 {
+  display: flex;
+  flex-wrap: wrap;
+  width: 1522px;
+  align-items: flex-start;
+  gap: 20px 20px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.anuj-CV .frame-14 {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.anuj-CV .frame-15 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  position: relative;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  border: 1px solid;
+  border-color: #888888;
+}
+
+.anuj-CV .image-2 {
+  position: relative;
+  width: 120px;
+  height: 34.22px;
+  aspect-ratio: 3.51;
+  object-fit: cover;
+}
+
+.anuj-CV .group-3 {
+  position: relative;
+  width: 218px;
+  height: 39px;
+  margin-right: -2.00px;
+}
+
+.anuj-CV .text-wrapper-7 {
+  position: absolute;
+  top: 0;
+  left: 50px;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #001e36;
+  font-size: 32px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.anuj-CV .adobe-photoshop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 39px;
+  background-image: url(./img/image.svg);
+  background-size: 100% 100%;
+}
+
+.anuj-CV .group-4 {
+  position: relative;
+  width: 60.17%;
+  height: 46.14%;
+  top: 25.43%;
+  left: 22.50%;
+  background-image: url(./img/vector.svg);
+  background-size: 100% 100%;
+}
+
+.anuj-CV .group-5 {
+  position: relative;
+  width: 198px;
+  height: 39px;
+  margin-right: -2.00px;
+}
+
+.anuj-CV .adobe-illustrator-cc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 39px;
+  background-image: url(./img/vector-7.svg);
+  background-size: 100% 100%;
+}
+
+.anuj-CV .group-6 {
+  position: relative;
+  width: 55.55%;
+  height: 48.49%;
+  top: 22.19%;
+  left: 20.54%;
+  background-image: url(./img/vector-9.svg);
+  background-size: 100% 100%;
+}
+
+.anuj-CV .image-3 {
+  position: relative;
+  width: 94.86px;
+  height: 40px;
+  aspect-ratio: 2.37;
+  object-fit: cover;
+}
+
+.anuj-CV .image-4 {
+  position: relative;
+  width: 318px;
+  height: 40px;
+  aspect-ratio: 7.95;
+  object-fit: cover;
+}
+
+.anuj-CV .frame-16 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 70px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  background-color: #ffffff;
+  border-radius: 20px;
+}
+
+.anuj-CV .frame-17 {
+  display: inline-flex;
+  height: 392px;
+  align-items: flex-start;
+  gap: 40px;
+  position: relative;
+  margin-left: -1.00px;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-color: #999999;
+}
+
+.anuj-CV .image-5 {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  aspect-ratio: 1;
+}
+
+.anuj-CV .frame-18 {
+  display: flex;
+  flex-direction: column;
+  width: 1542px;
+  align-items: flex-start;
+  gap: 20px;
+  position: relative;
+}
+
+.anuj-CV .div-2 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1.00px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 400;
+  color: transparent;
+  font-size: 32px;
+  letter-spacing: 0;
+  line-height: 50px;
+}
+
+.anuj-CV .text-wrapper-8 {
+  font-weight: 600;
+  color: #333333;
+}
+
+.anuj-CV .text-wrapper-9 {
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #555555;
+}
+
+.anuj-CV .roles-and {
+  position: relative;
+  align-self: stretch;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 400;
+  color: #555555;
+  font-size: 28px;
+  letter-spacing: 0;
+  line-height: 40px;
+}
+
+.anuj-CV .text-wrapper-10 {
+  font-weight: 700;
+}
+
+.anuj-CV .text-wrapper-11 {
+  font-family: "Inter-Regular", Helvetica;
+}
+
+.anuj-CV .frame-19 {
+  display: flex;
+  height: 352px;
+  align-items: flex-start;
+  gap: 40px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  margin-left: -1.00px;
+  margin-right: -1.00px;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-color: #999999;
+}
+
+.anuj-CV .isolation-mode {
+  position: relative;
+  width: 66px;
+  height: 80.84px;
+  background-image: url(./img/vector-3.svg);
+  background-size: 100% 100%;
+}
+
+.anuj-CV .frame-20 {
+  display: inline-flex;
+  height: 312px;
+  align-items: flex-start;
+  gap: 40px;
+  position: relative;
+  margin-left: -1.00px;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-color: #999999;
+}
+
+.anuj-CV .image-6 {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.anuj-CV .frame-21 {
+  display: inline-flex;
+  height: 282px;
+  align-items: flex-start;
+  gap: 40px;
+  position: relative;
+  margin-bottom: -1.00px;
+  margin-left: -1.00px;
+}
+
+.anuj-CV .frame-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px 173px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.anuj-CV .frame-22 {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 20px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.anuj-CV .mortarboard {
+  position: relative;
+  width: 49px;
+  height: 49px;
+}
+
+.anuj-CV .vector-5 {
+  position: absolute;
+  width: 100%;
+  height: 39.20%;
+  top: 8.29%;
+  left: 0;
+}
+
+.anuj-CV .vector-6 {
+  position: absolute;
+  width: 11.77%;
+  height: 53.09%;
+  top: 38.62%;
+  left: 84.15%;
+}
+
+.anuj-CV .vector-7 {
+  position: absolute;
+  width: 58.81%;
+  height: 23.67%;
+  top: 43.44%;
+  left: 20.59%;
+}
+
+.anuj-CV .bachelor-of-arts-BA {
+  position: relative;
+  width: fit-content;
+  margin-top: -1.00px;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: transparent;
+  font-size: 32px;
+  letter-spacing: 0;
+  line-height: 50px;
+}
+
+.anuj-CV .text-wrapper-12 {
+  color: #333333;
+}
+
+.anuj-CV .text-wrapper-13 {
+  color: #555555;
+}
+
+.anuj-CV .frame-23 {
+  display: flex;
+  width: 1729px;
+  align-items: flex-start;
+  position: relative;
+  flex: 0 0 auto;
+  margin-right: -49.00px;
+}
+
+.anuj-CV .frame-24 {
+  display: flex;
+  flex-direction: column;
+  width: 1053px;
+  align-items: flex-start;
+  gap: 40px;
+  position: relative;
+}
+
+.anuj-CV .genai-fundamentals {
+  position: relative;
+  align-self: stretch;
+  margin-top: -1.00px;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #333333;
+  font-size: 32px;
+  letter-spacing: 0;
+  line-height: 50px;
+}
+
+.anuj-CV .text-wrapper-14 {
+  position: relative;
+  width: fit-content;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #333333;
+  font-size: 32px;
+  letter-spacing: 0;
+  line-height: 50px;
+  white-space: nowrap;
+}
+
+.anuj-CV .frame-25 {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.anuj-CV .text-wrapper-15 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1.00px;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #333333;
+  font-size: 32px;
+  letter-spacing: 0;
+  line-height: 50px;
+  white-space: nowrap;
+}
