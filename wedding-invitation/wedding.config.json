@@ -1,0 +1,45 @@
+{
+  "_readme": "Edit this file only. Every value marked [LIKE THIS] is a placeholder that must be replaced before the final render. Paths in 'media' are relative to the public/ folder. See README.md.",
+
+  "couple": {
+    "brideName": "[BRIDE NAME]",
+    "groomName": "[GROOM NAME]",
+    "firstName": "bride",
+    "initials": ["B", "G"]
+  },
+
+  "wording": {
+    "monogramLine": "",
+    "headline": ["Together with their families", "invite you to celebrate the wedding of"],
+    "tagline": "Two Hearts • One Beautiful Journey",
+    "footer": "Let's celebrate love"
+  },
+
+  "event": {
+    "dayOfWeek": "",
+    "date": "[DATE]",
+    "time": "[TIME]",
+    "venueName": "[VENUE NAME]",
+    "address": ["[FULL ADDRESS]"]
+  },
+
+  "media": {
+    "couplePhoto": "couple/couple.png",
+    "coupleVideo": "",
+    "coupleVideoStartSeconds": 2.6,
+    "music": "",
+    "musicVolume": 0.8,
+    "musicStartSeconds": 0
+  },
+
+  "layout": {
+    "coupleHeight": 1140,
+    "coupleLeft": -205,
+    "coupleBottomOverflow": 60
+  },
+
+  "video": {
+    "durationSeconds": 19,
+    "fps": 30
+  }
+}

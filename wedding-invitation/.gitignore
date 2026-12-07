@@ -1,0 +1,8 @@
+node_modules/
+out/
+# Personal media stays on your machine and is never committed (this repo is public).
+public/couple/*
+!public/couple/.gitkeep
+public/music/*
+!public/music/.gitkeep
+wedding.config.local.json
