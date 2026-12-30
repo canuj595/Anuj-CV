@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Torii Clash</title>
+<meta name="claude:search" content="A one-on-one 3D anime fighting game played in the browser. Two players each use their own phone or laptop, type a player name, pick one of four armoured fighters and join a private match by code, or play against the computer. Set at night in a rain-soaked shrine court with glowing lanterns, metal armour, reflections and sparks. Similar to classic versus fighters.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#070c15;--paper:#f6f1e7;--dim:#aab6c8;--red:#ff4b2b;--gold:#ffc766;--me:#48dcff;--them:#ff9a2e;--sa:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--head:"Dela Gothic One","Noto Sans Devanagari",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font:700 16px/1.45 "Zen Kaku Gothic New","Noto Sans Devanagari",system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Fight arena"></canvas>
+
+<style>
+#menu{position:fixed;inset:0;display:flex;align-items:flex-end;padding:calc(14px + var(--sa)) calc(16px + var(--sr)) calc(16px + var(--sb)) calc(16px + var(--sl));pointer-events:none;background:linear-gradient(transparent 38%,#070c15d9 62%,#070c15)}
+#menu>div{width:100%;max-width:440px;margin:0 auto;display:grid;gap:12px;pointer-events:auto}
+h1{font:400 clamp(38px,12vw,54px)/1 var(--head);margin:0;text-shadow:0 3px 0 #a81f0c,0 10px 30px #000}
+h2{font:400 26px/1.1 var(--head);margin:0}
+p{margin:0;color:var(--dim);font-weight:500;text-wrap:pretty}
+label{font-size:14px;color:var(--dim)}
+input[type=text]{width:100%;height:50px;margin-top:4px;padding:0 14px;border:2px solid #ffffff2e;border-radius:6px;background:#0c1523e6;font-weight:700;font-size:18px;-webkit-user-select:text;user-select:text}
+.ros{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border:0;padding:0;margin:0}
+.ros button{padding:9px 4px 8px;border-radius:6px;background:#111c2de6;font-size:14px;line-height:1.2;border:2px solid transparent;text-align:center}
+.ros button::before{content:"";display:block;width:26px;height:26px;margin:0 auto 6px;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.ros button[aria-pressed=true]{border-color:var(--g);background:#1c2b42}
+.go{height:54px;padding:0 18px;border-radius:6px;background:var(--red);color:#1a0400;font:400 18px/1 var(--head);width:100%}
+.go.alt{background:var(--paper);color:var(--ink)}.go.line{background:#0c1523e6;border:2px solid #ffffff3d;color:var(--paper)}
+.go:active{transform:translateY(2px)}.go:disabled{opacity:.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .go{font-size:16px;padding:0 8px}
+.lv{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--dim)}.lv button{flex:1;min-height:44px;border-radius:6px;background:#111c2de6}.lv button[aria-pressed=true]{background:#2a3d5c;color:var(--paper)}
+#code{font:400 clamp(54px,18vw,76px)/1 var(--head);letter-spacing:.12em;color:var(--gold);-webkit-user-select:text;user-select:text}
+#list{display:grid;gap:8px;max-height:30vh;overflow:auto}#list button{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:0 14px;border-radius:6px;background:#17263c;text-align:left}#list b{color:var(--gold)}
+.join{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:end}.join input{text-transform:uppercase;letter-spacing:.2em}
+#err{color:#ffb3a1;font-weight:700}#err:empty{display:none}
+#load{height:6px;background:#ffffff26;border-radius:3px;overflow:hidden}#load i{display:block;height:100%;width:8%;background:var(--red);transition:width .2s}
+#mute{position:fixed;top:calc(10px + var(--sa));right:calc(12px + var(--sr));z-index:5;min-width:44px;height:44px;padding:0 12px;font-size:14px;border-radius:6px;background:#070c1599;color:var(--paper)}
+@media (orientation:landscape){#menu{align-items:center;background:linear-gradient(90deg,transparent 38%,#070c15cc 60%,#070c15f2)}#menu>div{margin:0 0 0 auto;width:min(50%,440px);gap:min(12px,2.2vh)}}
+@media (orientation:landscape) and (max-height:480px){h1{font-size:32px}#menu p.opt{display:none}.go{height:46px}input[type=text]{height:44px}.ros button{padding:5px 2px}.ros button::before{width:16px;height:16px;margin-bottom:3px}#code{font-size:50px}h2{font-size:22px}}
+</style>
+<main id="menu">
+  <div id="vLoad"><h1>Torii Clash</h1><p>Forging the armour…</p><div id="load"><i></i></div></div>
+  <div id="vHome" hidden>
+    <h1>Torii Clash</h1>
+    <label for="name">Player name<input id="name" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Type your name"></label>
+    <div class="ros" id="ros" role="group" aria-label="Choose your fighter"></div>
+    <button class="go" id="bCpu">Play vs computer</button>
+    <div class="lv" id="lv" role="group" aria-label="Computer difficulty"><button data-l="0">Easy</button><button data-l="1">Medium</button><button data-l="2">Hard</button></div>
+    <button class="go alt" id="bNet">Fight a friend</button>
+  </div>
+  <div id="vNet" hidden>
+    <h2>Fight a friend</h2>
+    <p id="netMsg" aria-live="polite"></p>
+    <div id="list"></div>
+    <button class="go" id="bHost">Create match</button>
+    <div class="join"><label for="jc">Or enter a match code<input id="jc" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"></label><button class="go alt" id="bJoin">Join</button></div>
+    <p id="err" role="alert"></p>
+    <div class="two"><button class="go line" data-back>Back</button><claude-share hidden><button class="go line" id="bShare">Invite friends</button></claude-share></div>
+  </div>
+  <div id="vWait" hidden>
+    <p>Match code</p><div id="code">----</div>
+    <p id="wMsg">Your friend opens this same page and enters this code. The fight starts as soon as they join.</p>
+    <div class="two"><button class="go line" data-back>Cancel</button><button class="go alt" id="bCopy">Copy code</button></div>
+  </div>
+  <div id="vOver" hidden>
+    <h1 id="oT">Victory</h1><p id="oS"></p>
+    <div class="two"><button class="go line" id="bLeave">Leave</button><button class="go" id="bAgain">Rematch</button></div>
+  </div>
+</main>
+<button id="mute" aria-pressed="false">Sound on</button>
+
+<style>
+#hud{position:fixed;inset:calc(8px + var(--sa)) calc(10px + var(--sr)) auto calc(10px + var(--sl));display:grid;grid-template-columns:1fr 56px 1fr;gap:8px;align-items:start;pointer-events:none;text-shadow:0 1px 3px #000}
+.pl{display:grid;gap:4px}.pl:last-child{text-align:right}
+.nm{display:flex;gap:8px;align-items:center;font-size:15px;line-height:1.2;white-space:nowrap}.nm span{overflow:hidden;text-overflow:ellipsis}.pl:last-child .nm{flex-direction:row-reverse}
+.nm i{flex:none;width:11px;height:11px;transform:rotate(45deg);border:2px solid var(--paper)}.nm i.w{background:var(--gold);border-color:var(--gold)}
+.bar{height:20px;background:#05080fcc;border:2px solid #f6f1e7;transform:skewX(-14deg);position:relative;overflow:hidden}.pl:last-child .bar{transform:skewX(14deg)}
+.bar *{position:absolute;inset:0;transform-origin:100% 0}.pl:last-child .bar *{transform-origin:0 0}
+.bar u{background:#ffe9c2;transition:transform .5s .28s ease-in}.bar b{background:linear-gradient(#ffd76a,#ff7a2a)}.low .bar b{background:linear-gradient(#ff8a6a,#e0230c)}
+.mt{height:7px;width:62%;background:#05080fcc;overflow:hidden;transform:skewX(-14deg)}.pl:last-child .mt{justify-self:end;transform:skewX(14deg)}.mt b{display:block;height:100%;background:var(--me);transform-origin:0 0}.pl:last-child .mt b{background:var(--them);transform-origin:100% 0}.mt.full b{animation:pu .5s infinite alternate}@keyframes pu{to{filter:brightness(1.9)}}
+#tm{font:400 30px/44px var(--head);text-align:center}
+#say{position:fixed;inset:24% 0 auto;text-align:center;font:400 clamp(46px,14vw,104px)/1 var(--head);color:var(--paper);pointer-events:none;text-shadow:0 4px 0 #c22a10,0 0 40px #ff4b2b88;opacity:0}
+#say.on{animation:say var(--d) cubic-bezier(.16,1,.3,1) both}@keyframes say{0%{opacity:0;transform:scale(2.4)}16%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.1)}}
+#cb{position:fixed;top:calc(92px + var(--sa));font:400 25px/1.1 var(--head);color:var(--gold);pointer-events:none;opacity:0;transition:opacity .3s;text-shadow:0 2px 0 #000}#cb.on{opacity:1;transition:none}
+#net{position:fixed;inset:calc(96px + var(--sa)) 0 auto;text-align:center;pointer-events:none;color:var(--gold);text-shadow:0 1px 4px #000}
+#pad{position:fixed;inset:0;touch-action:none;pointer-events:none}
+#stick{position:absolute;left:0;bottom:0;width:48%;height:58%;pointer-events:auto;touch-action:none}
+#base{position:absolute;left:calc(26px + var(--sl));bottom:calc(34px + var(--sb));width:132px;height:132px;border-radius:50%;background:#0a1322a8;border:2px solid #ffffff40}
+#base::before,#base::after{content:"";position:absolute;top:50%;width:10px;height:10px;margin-top:-6px;border:solid #ffffffa6;border-width:3px 3px 0 0}#base::before{left:12px;transform:rotate(-135deg)}#base::after{right:12px;transform:rotate(45deg)}
+#nub{position:absolute;inset:35px;border-radius:50%;background:#f6f1e7d9;box-shadow:0 4px 14px #0009}#up{position:absolute;inset:7px 0 auto;text-align:center;font-size:13px;color:#ffffffc7}
+.bt{position:absolute;display:grid;place-items:center;border-radius:50%;pointer-events:auto;touch-action:none;font-size:14px;background:#0a1322b8;border:3px solid var(--k);width:72px;height:72px;transition:transform .06s}.bt.dn{transform:scale(.9);background:var(--k);color:var(--ink)}
+#kP{--k:#ff6a3d;width:88px;height:88px;right:calc(22px + var(--sr));bottom:calc(30px + var(--sb));font-size:16px}#kK{--k:#ffc766;right:calc(122px + var(--sr));bottom:calc(22px + var(--sb))}#kB{--k:#7cc8ff;right:calc(108px + var(--sr));bottom:calc(108px + var(--sb))}#kS{--k:#c06bff;right:calc(20px + var(--sr));bottom:calc(132px + var(--sb))}#kS:not(.rdy){opacity:.45}#kS.rdy{box-shadow:0 0 26px var(--k);animation:pu .5s infinite alternate}
+#keys{position:fixed;inset:auto 0 calc(14px + var(--sb));text-align:center;font-size:14px;color:var(--dim);pointer-events:none;text-shadow:0 1px 3px #000}#pad.kb{display:none}
+#quit{position:fixed;top:calc(74px + var(--sa));left:calc(10px + var(--sl));min-width:44px;height:44px;font-size:14px;color:#dfe6f2;text-shadow:0 1px 3px #000}
+.fight #mute{top:calc(74px + var(--sa));background:none;padding:0 4px}
+@media (max-height:480px){.bt{width:64px;height:64px}#kP{width:78px;height:78px}#kK{right:calc(110px + var(--sr))}#kB{right:calc(98px + var(--sr));bottom:calc(96px + var(--sb))}#kS{bottom:calc(120px + var(--sb))}#base{width:120px;height:120px;bottom:calc(20px + var(--sb))}#nub{inset:31px}#say{top:20%;font-size:64px}}
+</style>
+<section id="fight" hidden>
+  <div id="hud"><div class="pl" id="p0"><div class="nm"><span></span><i></i><i></i></div><div class="bar"><u></u><b></b></div><div class="mt"><b></b></div></div><div id="tm">60</div><div class="pl" id="p1"><div class="nm"><span></span><i></i><i></i></div><div class="bar"><u></u><b></b></div><div class="mt"><b></b></div></div></div>
+  <div id="cb"></div><div id="net" role="status"></div>
+  <div id="pad"><div id="stick"><div id="base"><span id="up">Jump</span><div id="nub"></div></div></div><button class="bt" id="kP" data-a="punch">Punch</button><button class="bt" id="kK" data-a="kick">Kick</button><button class="bt" id="kB" data-a="block">Guard</button><button class="bt" id="kS" data-a="special">Special</button></div>
+  <div id="keys" hidden>A / D move, double-tap to dash · W jump · J punch · K kick · L guard · I special</div>
+  <button id="quit">Leave</button>
+</section>
+<div id="say" aria-live="assertive"></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
